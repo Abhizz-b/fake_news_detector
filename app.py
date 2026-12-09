@@ -75,6 +75,9 @@ def get_shared_config_parameters() -> dict:
     groq_key = st.secrets["GROQ_API_KEY"]
     gemini_key = st.secrets["GEMINI_API_KEY"]
     chat_model = st.secrets.get("GROQ_CHAT_MODEL", "openai/gpt-oss-120b")
+    # Migrate the previous default if it was explicitly saved in Cloud Secrets.
+    if chat_model in {"llama-3.3-70b-versatile", "llama-3.1-8b-instant"}:
+        chat_model = "openai/gpt-oss-120b"
     embedding_model = "gemini-embedding-001"
     search_provider = st.secrets.get("SEARCH_PROVIDER", "duckduckgo")
 
