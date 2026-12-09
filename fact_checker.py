@@ -841,7 +841,7 @@ class FactChecker:
             if not result_text or result_text.strip() == "":
                 st.error("⚠️ The model returned an empty response!")
                 st.info("🔧 Suggested fixes:")
-                st.info("1. Switch to a stronger model (e.g. llama-3.3-70b-versatile)")
+                st.info("1. Switch to a supported model (e.g. openai/gpt-oss-120b)")
                 st.info("2. Check that your Groq API key is valid and not rate-limited")
                 st.info("3. Try reducing the length of the input text")
                 return {

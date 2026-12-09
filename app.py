@@ -74,7 +74,7 @@ def get_shared_config_parameters() -> dict:
     config file. This is what powers the public, no-key-required demo."""
     groq_key = st.secrets["GROQ_API_KEY"]
     gemini_key = st.secrets["GEMINI_API_KEY"]
-    chat_model = st.secrets.get("GROQ_CHAT_MODEL", "llama-3.3-70b-versatile")
+    chat_model = st.secrets.get("GROQ_CHAT_MODEL", "openai/gpt-oss-120b")
     embedding_model = "gemini-embedding-001"
     search_provider = st.secrets.get("SEARCH_PROVIDER", "duckduckgo")
 
@@ -158,9 +158,8 @@ def show_initial_config_wizard():
 
         if groq_api_key and gemini_api_key:
             groq_chat_models = [
-                "llama-3.3-70b-versatile",
-                "llama-3.1-8b-instant",
                 "openai/gpt-oss-120b",
+                "openai/gpt-oss-20b",
             ]
             chat_model = st.selectbox("💬 Chat model (Groq)", options=groq_chat_models)
             embedding_model = "gemini-embedding-001"

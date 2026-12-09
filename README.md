@@ -39,15 +39,15 @@ Input can be in English, Japanese, Korean, or Chinese the output is always norma
 
 ## Tech Stack
 
-| Component | Technology | Purpose |
-|---|---|---|
-| Frontend / App Framework | Streamlit | Interactive web UI, session handling |
-| Language Model | Groq (Llama 3.3 70B) | Claim extraction, evidence reasoning, final verdict |
-| Embeddings | Google Gemini (`gemini-embedding-001`) | Semantic similarity between claim and evidence |
-| Web Search | DuckDuckGo (`ddgs`) | Live evidence retrieval, no API key required |
-| Database | SQLite | User auth, fact-check history |
-| Reports | Custom PDF export | Downloadable, shareable fact-check reports |
-| Auth | Salted password hashing | Secure multi-user support |
+| Component                | Technology                             | Purpose                                             |
+| ------------------------ | -------------------------------------- | --------------------------------------------------- |
+| Frontend / App Framework | Streamlit                              | Interactive web UI, session handling                |
+| Language Model           | Groq (Llama 3.3 70B)                   | Claim extraction, evidence reasoning, final verdict |
+| Embeddings               | Google Gemini (`gemini-embedding-001`) | Semantic similarity between claim and evidence      |
+| Web Search               | DuckDuckGo (`ddgs`)                    | Live evidence retrieval, no API key required        |
+| Database                 | SQLite                                 | User auth, fact-check history                       |
+| Reports                  | Custom PDF export                      | Downloadable, shareable fact-check reports          |
+| Auth                     | Salted password hashing                | Secure multi-user support                           |
 
 Every AI service runs on a free-tier cloud API — no local models, no GPU, nothing to self-host.
 
@@ -71,6 +71,11 @@ Create a `.env` file in the project root:
 GROQ_API_KEY=your_groq_api_key_here
 GEMINI_API_KEY=your_gemini_api_key_here
 ```
+
+For Streamlit Community Cloud, add `GROQ_API_KEY`, `GEMINI_API_KEY`, and
+`GROQ_CHAT_MODEL = "openai/gpt-oss-120b"` under **App settings → Secrets**.
+The model setting is optional in newer versions; setting it explicitly ensures
+the deployed app does not keep using an older model ID.
 
 Then run:
 

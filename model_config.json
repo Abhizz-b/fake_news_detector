@@ -6,20 +6,14 @@
       "base_url": "https://api.groq.com/openai/v1",
       "api_key": "${GROQ_API_KEY:-}",
       "models": {
-        "llama-3.3-70b-versatile": {
-          "name": "Llama 3.3 70B Versatile",
-          "type": "chat",
-          "max_tokens": 8192,
-          "supports_streaming": true
-        },
-        "llama-3.1-8b-instant": {
-          "name": "Llama 3.1 8B Instant",
-          "type": "chat",
-          "max_tokens": 8192,
-          "supports_streaming": true
-        },
         "openai/gpt-oss-120b": {
           "name": "GPT-OSS 120B (via Groq)",
+          "type": "chat",
+          "max_tokens": 8192,
+          "supports_streaming": true
+        },
+        "openai/gpt-oss-20b": {
+          "name": "GPT-OSS 20B (via Groq)",
           "type": "chat",
           "max_tokens": 8192,
           "supports_streaming": true
@@ -53,7 +47,7 @@
   },
   "defaults": {
     "llm_provider": "groq",
-    "llm_model": "llama-3.3-70b-versatile",
+    "llm_model": "openai/gpt-oss-120b",
     "embedding_provider": "gemini",
     "embedding_model": "gemini-embedding-001",
     "search_provider": "duckduckgo",
